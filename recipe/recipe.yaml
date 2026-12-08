@@ -4,7 +4,7 @@ context:
   mvapich_version: "5.0.0b"
   shs_libfabric_version: "15.0.0"
   ucx_version: "1.23.0"
-  build: 1
+  build: 2
 
 package:
   name: mvapich
@@ -56,9 +56,9 @@ requirements:
     - libhwloc
     - libnl
     - rdma-core
-    - shs-cassini-headers
-    - shs-cxi-drivers
-    - shs-libcxi
+    - shs-cassini-headers >=15.0.0
+    - shs-cxi-drivers >=15.0.0
+    - shs-libcxi >=15.0.0
     - xpmem
   run:
     - _openmp_mutex
