@@ -99,8 +99,7 @@ unset PKG_CONFIG_PATH
 
 ./configure --prefix=$PREFIX \
             --with-sysroot=${CONDA_BUILD_SYSROOT} \
-            --enable-fortran=all \
-            --enable-nemesis-shm-collectives \
+            --enable-fortran \
             --enable-romio \
             --enable-static=no \
             --with-device=ch4:ucx,ofi \
