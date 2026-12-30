@@ -4,7 +4,7 @@ context:
   mvapich_version: "5.0.0b"
   shs_libfabric_version: "15.0.0"
   ucx_version: "1.23.0"
-  build: 3
+  build: 4
 
 package:
   name: mvapich
@@ -38,6 +38,7 @@ requirements:
     - autoconf
     - automake
     - bison
+    - gnuconfig
     - ${{ compiler('c') }}
     - ${{ compiler('cxx') }}
     - ${{ compiler('fortran') }}
@@ -65,7 +66,7 @@ requirements:
     - knem-headers
     - json-c
     - libcurl
-    - libfuse
+    - libfuse3
     - libhwloc
     - libnl
     - mpi 1.0.* mvapich

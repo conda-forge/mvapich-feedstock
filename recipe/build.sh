@@ -13,7 +13,7 @@ export CXX=$(basename "$CXX")
 export FC=$(basename "$FC")
 export PYTHON=python
 
-if [[ "$target_platform" == "linux-aarch64" ]]; then
+if [[ "$target_platform" == "linux-aarch64" || "$target_platform" == "linux-riscv64" ]]; then
   export CROSS_F77_SIZEOF_INTEGER=4
   export CROSS_F77_SIZEOF_REAL=4
   export CROSS_F77_SIZEOF_DOUBLE_PRECISION=8
@@ -44,6 +44,11 @@ fi
 
 export LDFLAGS="-L$PREFIX/lib -Wl,-rpath,$PREFIX/lib -Wl,-rpath-link,$PREFIX/lib -Wl,--as-needed"
 
+# The bundled config.sub/config.guess predate riscv64
+for f in $(find . -name config.sub -o -name config.guess); do
+  cp "${BUILD_PREFIX}/share/gnuconfig/$(basename "$f")" "$f"
+done
+
 cd ucx
 
 ./contrib/configure-release \
@@ -73,6 +78,8 @@ cd ../shs-libfabric
 autoreconf -ivf
 
 ./configure --prefix=${PREFIX} \
+            --build="${BUILD}" \
+            --host="${HOST}" \
             --with-sysroot=${CONDA_BUILD_SYSROOT} \
             --enable-cxi \
             --with-cassini-headers=${PREFIX} \
@@ -98,6 +105,8 @@ cd ../mvapich
 unset PKG_CONFIG_PATH
 
 ./configure --prefix=$PREFIX \
+            --build="${BUILD}" \
+            --host="${HOST}" \
             --with-sysroot=${CONDA_BUILD_SYSROOT} \
             --enable-fortran \
             --enable-romio \
