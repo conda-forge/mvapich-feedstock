@@ -44,6 +44,11 @@ fi
 
 export LDFLAGS="-L$PREFIX/lib -Wl,-rpath,$PREFIX/lib -Wl,-rpath-link,$PREFIX/lib -Wl,--as-needed"
 
+# The bundled config.sub/config.guess predate riscv64
+for f in $(find . -name config.sub -o -name config.guess); do
+  cp "${BUILD_PREFIX}/share/gnuconfig/$(basename "$f")" "$f"
+done
+
 cd ucx
 
 ./contrib/configure-release \

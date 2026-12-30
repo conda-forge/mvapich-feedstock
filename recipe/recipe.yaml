@@ -38,6 +38,7 @@ requirements:
     - autoconf
     - automake
     - bison
+    - gnuconfig
     - ${{ compiler('c') }}
     - ${{ compiler('cxx') }}
     - ${{ compiler('fortran') }}
