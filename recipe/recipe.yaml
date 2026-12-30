@@ -65,7 +65,7 @@ requirements:
     - knem-headers
     - json-c
     - libcurl
-    - libfuse
+    - libfuse3
     - libhwloc
     - libnl
     - mpi 1.0.* mvapich
